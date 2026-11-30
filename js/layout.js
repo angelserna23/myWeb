@@ -5,7 +5,7 @@
    and <body data-page="home|exp|projects|edu|certs|legal">.
    ============================================================= */
 
-const CV_URL = "assets/CV_Angel_Serna1.6.pdf";
+const CV_URL = "assets/CV_Angel_Serna1.8.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/angel-andres-hernandez-serna-a6b91a273";
 const EMAIL = "andres.hdzserna@gmail.com";
 const PHONE = "+52 449 142 57 27";

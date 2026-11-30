@@ -152,14 +152,26 @@ const PROJECTS = [
   },
   {
     id: "abc_app", stage: "abc", company: "ABC Autolíneas", big: "10k+",
-    title: { en: "Maintenance web app", es: "App web de mantenimiento" },
-    summary: { en: "Replaced an Excel/VBA daily tracker with a web app and database; 10,000+ historical records migrated row by row.", es: "Reemplacé un control diario en Excel/VBA por una app web con base de datos; más de 10,000 registros históricos migrados fila por fila." },
-    tags: ["Python", "JavaScript", "Chart.js"],
-    where: { en: "Planning team · 3 shops", es: "Equipo de planeación · 3 talleres" },
-    contest: { en: "In use daily", es: "En uso diario" },
-    problem: { en: "Daily truck status lived in an Excel/VBA file that depended on manual fixes and could not show indicators in real time.", es: "El estatus diario de los tractos vivía en un archivo de Excel/VBA que dependía de ajustes manuales y no podía mostrar indicadores en tiempo real." },
-    solution: { en: "A web app with database: daily status per shop, a KPI tab with charts only, a timeline per truck, a preventive calendar (overdue by km and time), component-change log and an auto-generated PM email. Fixed rules, designed to move later into the company's official system with IT.", es: "Una app web con base de datos: estatus diario por taller, pestaña de KPIs solo con gráficas, línea de tiempo por unidad, calendario de preventivos (vencidos por km y tiempo), registro de cambio de componentes y correo de PM generado automáticamente. Reglas fijas, pensada para pasar después al sistema oficial con TI." },
-    role: { en: "I designed and built it, migrated the history and trained the planner and analyst who use it every day.", es: "La diseñé y construí, migré el historial y capacité al planeador y al analista que la usan todos los días." },
+    title: { en: "Fleet maintenance web app", es: "App web de mantenimiento de flota" },
+    summary: { en: "A real-time web app with 4 modules (corrective, preventive, roadside rescue, tires) that replaced Excel/VBA workbooks and paper forms for ~800 units.", es: "Una app web en tiempo real con 4 módulos (correctivo, preventivo, rescates carreteros, llantas) que reemplazó libros de Excel/VBA y formatos en papel para ~800 unidades." },
+    tags: ["JavaScript", "Python", "SQL Server", "Playwright"],
+    where: { en: "~800 units · 3 shops, 5 bases", es: "~800 unidades · 3 talleres, 5 bases" },
+    contest: { en: "In use daily · IT migration package ready", es: "En uso diario · paquete de migración a TI listo" },
+    problem: { en: "Daily truck status, preventive plans, roadside rescues and tire inspections lived in separate Excel/VBA files and paper forms. Nothing was real-time, and indicators depended on manual fixes.", es: "El estatus diario, el plan de preventivos, los rescates carreteros y el semaforeo de llantas vivían en archivos de Excel/VBA separados y en formatos en papel. Nada era en tiempo real y los indicadores dependían de ajustes manuales." },
+    solution: { en: "One web app with 4 integrated modules: corrective (daily shop status, KPIs and a technical master with rule-based alerts for chronic units, repeat failures within 21 days and repeated fault codes), preventive (mileage-based program with Urgent/High/Medium priority, odometer alerts, appointments and oil analysis), roadside rescue (live alert of open rescues, response and repair times, costs) and tires (digital tread-depth inspections). Field screens for tablet and phone, built for staff used to paper, and one-click daily PDF reports for management.", es: "Una sola app web con 4 módulos integrados: correctivo (estatus diario de taller, KPIs y master técnico con alertas por reglas fijas para unidades crónicas, reincidencias en 21 días o menos y códigos de falla repetidos), preventivo (programa por kilometraje con prioridad Urgente/Alta/Media, alertas de odómetro, citas y análisis de aceite), rescates carreteros (alerta en vivo de rescates abiertos, tiempos de respuesta y reparación, costos) y llantas (semaforeo digital). Pantallas de captura para tablet y teléfono pensadas para personal acostumbrado al papel, y reporte diario en PDF para gerencia con un botón." },
+    role: { en: "I designed and built it end to end: cleaned and migrated the history (3,102 roadside rescues, 1,917 tire inspections, 16,829 tire records), cut the heaviest screens from ~0.7 s to ~0.15 s, covered the interface with automated tests, trained the team, and delivered a 21-table SQL Server (Azure) data model with load scripts so IT can move it into the company's systems.", es: "La diseñé y construí de punta a punta: limpié y migré el historial (3,102 rescates, 1,917 semaforeos, 16,829 registros de llanta), bajé las pantallas más pesadas de ~0.7 s a ~0.15 s, cubrí la interfaz con pruebas automatizadas, capacité al equipo y entregué a TI un modelo de base de datos de 21 tablas en SQL Server (Azure) con scripts de carga para migrarla a los sistemas de la empresa." },
+    images: []
+  },
+  {
+    id: "abc_tires", stage: "abc", company: "ABC Autolíneas", big: "455",
+    title: { en: "Digital tire inspection program", es: "Programa digital de semaforeo de llantas" },
+    summary: { en: "Moved tread-depth inspections from paper to tablet. At launch, the program flagged 455 units due for inspection (249 overdue) and 211 with tires to replace.", es: "Pasé el semaforeo de llantas de papel a tablet. Al arrancar, el programa detectó 455 unidades por semaforear (249 vencidas) y 211 con llantas para cambio." },
+    tags: ["Digitalization", "Tires", "Fleet"],
+    where: { en: "Tire auditors · Arteaga and Juárez", es: "Auditores de llantas · Arteaga y Juárez" },
+    contest: { en: "Nov 2026 · in progress", es: "Nov 2026 · en curso" },
+    problem: { en: "Tire inspections were done on paper, with no schedule saying which units were due and no way to track a tire from one inspection to the next.", es: "El semaforeo se hacía en papel, sin un programa que dijera qué unidades tocaban y sin forma de rastrear una llanta de una revisión a la siguiente." },
+    solution: { en: "Digital capture by position (tractor 10, straight truck 6, trailer 8), tread depth at 3 points per tire with fixed rules (green ≥ 7.1 mm, yellow 5.6–7.0 mm, red ≤ 5.5 mm), branding code for traceability, a 90-day inspection program (overdue at 150 days), automatic detection of tires changed between inspections and a PDF work list for the auditors.", es: "Captura digital por posición (tracto 10, rabón 6, caja 8), profundidad en 3 puntos por llanta con reglas fijas (verde ≥ 7.1 mm, amarillo 5.6–7.0 mm, rojo ≤ 5.5 mm), marcaje de cada llanta para rastrearla, programa de semaforeo cada 90 días (vencido a los 150), detección automática de llantas cambiadas entre revisiones y lista de trabajo en PDF para los auditores." },
+    role: { en: "I defined the rules, built the module, migrated 1,917 past inspections (16,829 tires) and lead the auditors who run the program.", es: "Definí las reglas, construí el módulo, migré 1,917 semaforeos anteriores (16,829 llantas) y dirijo a los auditores que operan el programa." },
     images: []
   },
   {
@@ -201,7 +213,7 @@ const STAGES = [
   {
     id: "abc", name: "ABC Autolíneas",
     dates: { en: "Mar 2026 – now", es: "Mar 2026 – hoy" },
-    role: { en: "General Supervisor, Maintenance & CI · ~250 trucks, 3 shops", es: "Supervisor General, Mantenimiento y MC · ~250 tractos, 3 talleres" },
+    role: { en: "Maintenance Planning & Control Lead · promoted twice · ~800 units, 3 shops", es: "Jefe de Planeación y Control de Mantenimiento · 2 promociones · ~800 unidades, 3 talleres" },
     metrics: [
       { v: "−51%", k: { en: "Days in shop per repair", es: "Días en taller por correctivo" }, c: { en: "Jul → Oct 2026", es: "Jul → Oct 2026" }, b: [4.3, 2.1], u: " d", max: 4.3 },
       { v: "91%", k: { en: "Fleet availability", es: "Disponibilidad de flota" }, c: { en: "From 87%: ≈10 more trucks a day", es: "Desde 87%: ≈10 tractos más al día" }, b: [87.3, 91.3], u: "%", max: 100 },
@@ -221,16 +233,16 @@ const AWARDS = [
 const EXPERIENCE = [
   {
     company: "ABC Autolíneas (Grupo Ximple)", logo: "media/logo-abc.webp", stage: "abc",
-    role: { en: "General Supervisor · Preventive & Corrective Maintenance, Continuous Improvement", es: "Supervisor General · Mantenimiento Preventivo, Correctivo y Mejora Continua" },
+    role: { en: "Maintenance Planning & Control Lead · promoted twice in 8 months", es: "Jefe de Planeación y Control de Mantenimiento · dos promociones en 8 meses" },
     dates: { en: "Mar 2026 – present", es: "Mar 2026 – actual" },
     place: { en: "Arteaga, Coahuila · fixed-term contract", es: "Arteaga, Coahuila · contrato determinado" },
-    summary: { en: "I run maintenance and continuous improvement for a fleet of about 250 tractor-trailers across three shops (Arteaga, Nuevo Laredo, Reynosa): corrective, preventive, tires and roadside rescue. Corrective joined my scope in July 2026.", es: "Llevo mantenimiento y mejora continua de una flota de unos 250 tractocamiones en tres talleres (Arteaga, Nuevo Laredo, Reynosa): correctivo, preventivo, llantas y rescates carreteros. El correctivo se sumó a mi alcance en julio de 2026." },
+    summary: { en: "I lead maintenance planning and control for a fleet of ~800 units (240 tractor-trucks, 545 dry vans) across 3 shops and 5 bases: preventive, corrective, tires and roadside rescue, with a team of 5 and results reported directly to senior management. I joined in March 2026 as General Supervisor of Preventive Maintenance, took on corrective maintenance and continuous improvement in July, and moved into this role in October 2026.", es: "Dirijo la planeación y el control del mantenimiento de una flota de ~800 unidades (240 tractocamiones, 545 cajas secas) en 3 talleres y 5 bases: preventivo, correctivo, llantas y rescates carreteros, con un equipo de 5 personas y resultados que reporto directo a dirección. Entré en marzo de 2026 como Supervisor General de Preventivos, en julio sumé correctivo y mejora continua, y en octubre de 2026 pasé a este puesto." },
     points: {
-      en: ["Cut days in shop per repair by 51% (4.3 → 2.1) and raised fleet availability from 87.3% to 91.3% in four months.", "Brought preventive rescheduling from 64% to 14% and weekly PM plan compliance from 86% to 98–100%.", "Kept weekly release compliance above the 90% target three months in a row (from 84%).", "Moved the maintenance tracker from Excel/VBA to a web app with database; 10,000+ historical records migrated.", "Designed the area's KPI system and a 24/7 roadside-rescue coverage model."],
-      es: ["Reduje 51% los días en taller por correctivo (4.3 → 2.1) y subí la disponibilidad de 87.3% a 91.3% en cuatro meses.", "Bajé la reprogramación de preventivos de 64% a 14% y llevé el cumplimiento del plan semanal de PM de 86% a 98–100%.", "Mantuve la liberación semanal arriba de la meta de 90% tres meses seguidos (desde 84%).", "Pasé el control de mantenimiento de Excel/VBA a una app web con base de datos; más de 10,000 registros migrados.", "Diseñé el sistema de KPIs del área y un modelo de cobertura 24/7 para rescates carreteros."]
+      en: ["Cut days in shop per repair by 51% (4.3 → 2.1) and raised fleet availability from 87.3% to 91.3% in four months.", "Brought preventive rescheduling from 64% to 14% and weekly PM plan compliance from 86% to 98–100%.", "Kept weekly release compliance above the 90% target three months in a row (from 84%).", "Designed and built a web app with 4 modules (corrective, preventive, roadside rescue, tires) that replaced Excel/VBA and paper forms; 3,102 rescues and 16,829 tire records migrated, and a 21-table SQL Server (Azure) model delivered to IT.", "Launched a digital tire inspection program that, at launch, flagged 455 units due (249 overdue) and 211 with tires to replace.", "Designed the area's KPI system and a 24/7 roadside-rescue coverage model."],
+      es: ["Reduje 51% los días en taller por correctivo (4.3 → 2.1) y subí la disponibilidad de 87.3% a 91.3% en cuatro meses.", "Bajé la reprogramación de preventivos de 64% a 14% y llevé el cumplimiento del plan semanal de PM de 86% a 98–100%.", "Mantuve la liberación semanal arriba de la meta de 90% tres meses seguidos (desde 84%).", "Diseñé y construí una app web con 4 módulos (correctivo, preventivo, rescates, llantas) que reemplazó Excel/VBA y formatos en papel; migré 3,102 rescates y 16,829 registros de llanta, y entregué a TI un modelo de 21 tablas en SQL Server (Azure).", "Arranqué un programa digital de semaforeo de llantas que, al iniciar, detectó 455 unidades por semaforear (249 vencidas) y 211 con llantas para cambio.", "Diseñé el sistema de KPIs del área y un modelo de cobertura 24/7 para rescates carreteros."]
     },
-    skills: ["KPIs", "Python", "Power Query", "Excel / VBA", "PDCA", "Poka-yoke"],
-    projects: ["abc_kpi", "abc_app", "abc_master"]
+    skills: ["KPIs", "Python", "JavaScript", "SQL Server", "Power Query", "Excel / VBA", "PDCA", "Poka-yoke"],
+    projects: ["abc_kpi", "abc_app", "abc_tires", "abc_master"]
   },
   {
     company: "Flor de Calvillo", logo: "media/logo-calvillo.webp", stage: "calvillo",
